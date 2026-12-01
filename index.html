@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Alaga Health medication adherence reports"
+    />
+    <title>Alaga Health — Adherence Reports</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <nav class="topbar" aria-label="Primary navigation">
+        <div class="brand">
+          <svg
+            class="alaga-logo"
+            viewBox="0 0 48 48"
+            role="img"
+            aria-label="Alaga Health"
+          >
+            <rect width="48" height="48" rx="13" fill="#16803c"></rect>
+            <path
+              d="M24 11v26M11 24h26"
+              stroke="#ffffff"
+              stroke-width="7"
+              stroke-linecap="round"
+            ></path>
+            <path
+              d="m10 25 5-1 2-4 3 8 3-4h4"
+              fill="none"
+              stroke="#b7e4c2"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+          <span class="brand-copy">
+            <strong>Alaga Health</strong>
+            <small>Sunrise Care Home</small>
+          </span>
+        </div>
+
+        <div class="profile">
+          <span>MC</span>
+          <div>
+            <strong>Mia Cruz</strong>
+            <small>Caregiver</small>
+          </div>
+        </div>
+      </nav>
+
+      <main>
+        <header class="page-header">
+          <div>
+            <h1>Adherence Reports</h1>
+            <p>Review dose history and manage patients included in reports.</p>
+          </div>
+
+          <div class="header-actions">
+            <button class="secondary-button" id="manage-patients-button">
+              Manage patients
+            </button>
+          </div>
+        </header>
+
+        <section class="toolbar-card" aria-label="Report filters">
+          <div class="toolbar-scroll">
+            <div class="segmented" id="range-filter" aria-label="Date range">
+              <button data-range="7">7d</button>
+              <button data-range="14">14d</button>
+              <button data-range="28">28d</button>
+              <button data-range="month" aria-pressed="true">Month</button>
+            </div>
+
+            <label class="field month-field" id="month-field">
+              <span class="field-label">Month</span>
+              <input id="month-input" type="month" value="2026-11" />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Patient</span>
+              <select id="patient-filter">
+                <option value="">All patients</option>
+                <option value="P-001">Nicole Colocado</option>
+                <option value="P-002">Arona Jane Agosila</option>
+                <option value="P-003">Giezel Ibarra</option>
+                <option value="P-004">Shem Bacus</option>
+                <option value="P-005">Lincoln Adolfo</option>
+                <option value="P-006">Dave Baslag</option>
+                <option value="P-007">Grace Duran</option>
+                <option value="P-008">Eddiemar Mag-aso</option>
+                <option value="P-009">Gian Antig</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Medication</span>
+              <select id="medication-filter">
+                <option value="">All medications</option>
+                <option value="Biogesic">Biogesic</option>
+                <option value="Bio-flu">Bio-flu</option>
+                <option value="Midol">Midol</option>
+                <option value="Decolsin">Decolsin</option>
+                <option value="Buspirone">Buspirone</option>
+              </select>
+            </label>
+
+            <div class="view-toggle" id="view-filter" aria-label="Report view">
+              <button data-view="calendar" aria-pressed="true">
+                Calendar
+              </button>
+              <button data-view="list">List</button>
+            </div>
+          </div>
+
+          <button class="export-button" id="export-button">Export CSV</button>
+        </section>
+
+        <section
+          class="summary-grid"
+          id="summary-grid"
+          aria-label="Report summary"
+        >
+          <article class="summary-card overall">
+            <div class="summary-label">Overall Adherence</div>
+            <strong>73%</strong>
+            <span>November 2026</span>
+          </article>
+
+          <article class="summary-card on-time">
+            <div class="summary-label">On Time</div>
+            <strong>35</strong>
+            <span>confirmed within 60 min</span>
+          </article>
+
+          <article class="summary-card late">
+            <div class="summary-label">Late</div>
+            <strong>10</strong>
+            <span>confirmed after 60 min</span>
+          </article>
+
+          <article class="summary-card missed">
+            <div class="summary-label">Missed</div>
+            <strong>17</strong>
+            <span>no confirmation</span>
+          </article>
+        </section>
+
+        <div class="content-grid">
+          <div class="report-column">
+            <section class="report-card">
+              <header class="card-header">
+                <h2 id="report-title">Daily Overview</h2>
+                <span class="record-count" id="record-count">62 records</span>
+              </header>
+              <div id="report-content">
+                <div class="calendar-grid">
+                  <button class="day-tile medium" data-date="2026-11-01">
+                    <div class="day-date"><span>Nov 1</span><i></i></div>
+                    <div class="day-percent">60%</div>
+                    <span>3/5</span>
+                    <small>2 missed</small>
+                  </button>
+                  <button class="day-tile medium" data-date="2026-11-02">
+                    <div class="day-date"><span>Nov 2</span><i></i></div>
+                    <div class="day-percent">75%</div>
+                    <span>3/4</span>
+                    <small>1 missed</small>
+                  </button>
+                  <button class="day-tile medium" data-date="2026-11-03">
+                    <div class="day-date"><span>Nov 3</span><i></i></div>
+                    <div class="day-percent">67%</div>
+                    <span>2/3</span>
+                    <small>1 missed</small>
+                  </button>
+                  <button class="day-tile strong" data-date="2026-11-04">
+                    <div class="day-date"><span>Nov 4</span><i></i></div>
+                    <div class="day-percent">80%</div>
+                    <span>4/5</span>
+                    <small>1 missed</small>
+                  </button>
+                  <button class="day-tile medium" data-date="2026-11-05">
+                    <div class="day-date"><span>Nov 5</span><i></i></div>
+                    <div class="day-percent">71%</div>
+                    <span>5/7</span>
+                    <small>2 missed</small>
+                  </button>
+                  <button class="day-tile medium" data-date="2026-11-06">
+                    <div class="day-date"><span>Nov 6</span><i></i></div>
+                    <div class="day-percent">67%</div>
+                    <span>2/3</span>
+                    <small>1 missed</small>
+                  </button>
+                  <button class="day-tile strong" data-date="2026-11-07">
+                    <div class="day-date"><span>Nov 7</span><i></i></div>
+                    <div class="day-percent">80%</div>
+                    <span>4/5</span>
+                    <small>1 missed</small>
+                  </button>
+                  <button class="day-tile medium" data-date="2026-11-08">
+                    <div class="day-date"><span>Nov 8</span><i></i></div>
+                    <div class="day-percent">75%</div>
+                    <span>3/4</span>
+                    <small>1 missed</small>
+                  </button>
+                  <button class="day-tile medium" data-date="2026-11-09">
+                    <div class="day-date"><span>Nov 9</span><i></i></div>
+                    <div class="day-percent">67%</div>
+                    <span>2/3</span>
+                    <small>1 missed</small>
+                  </button>
+                  <button class="day-tile medium" data-date="2026-11-10">
+                    <div class="day-date"><span>Nov 10</span><i></i></div>
+                    <div class="day-percent">71%</div>
+                    <span>5/7</span>
+                    <small>2 missed</small>
+                  </button>
+                  <button class="day-tile medium" data-date="2026-11-11">
+                    <div class="day-date"><span>Nov 11</span><i></i></div>
+                    <div class="day-percent">75%</div>
+                    <span>3/4</span>
+                    <small>1 missed</small>
+                  </button>
+                  <button class="day-tile strong" data-date="2026-11-12">
+                    <div class="day-date"><span>Nov 12</span><i></i></div>
+                    <div class="day-percent">100%</div>
+                    <span>3/3</span>
+                  </button>
+                  <button class="day-tile medium" data-date="2026-11-13">
+                    <div class="day-date"><span>Nov 13</span><i></i></div>
+                    <div class="day-percent">60%</div>
+                    <span>3/5</span>
+                    <small>2 missed</small>
+                  </button>
+                  <button class="day-tile medium" data-date="2026-11-14">
+                    <div class="day-date"><span>Nov 14</span><i></i></div>
+                    <div class="day-percent">75%</div>
+                    <span>3/4</span>
+                    <small>1 missed</small>
+                  </button>
+                  <button class="day-tile empty today" disabled>
+                    <div class="day-date"><span>Nov 15</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 16</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 17</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 18</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 19</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 20</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 21</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 22</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 23</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 24</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 25</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 26</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 27</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 28</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 29</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                  <button class="day-tile empty" disabled>
+                    <div class="day-date"><span>Nov 30</span></div>
+                    <span class="no-data">No data</span>
+                  </button>
+                </div>
+
+                <div
+                  class="calendar-legend"
+                  aria-label="Adherence color legend"
+                >
+                  <span><i class="strong"></i>≥ 80%</span>
+                  <span><i class="medium"></i>60–79%</span>
+                  <span><i class="low"></i>&lt; 60%</span>
+                  <span><i class="empty"></i>No data</span>
+                </div>
+              </div>
+            </section>
+
+            <aside class="export-info">
+              <strong>About CSV Export</strong>
+              <p>
+                Exports all filtered dose records with patient ID, medication,
+                scheduled time, confirmed time, and status.
+              </p>
+            </aside>
+          </div>
+
+          <aside class="breakdown-card">
+            <header class="card-header">
+              <div>
+                <p class="eyebrow">Patient Breakdown</p>
+                <h2>Individual progress</h2>
+              </div>
+            </header>
+            <div class="breakdown-list" id="breakdown-list">
+              <article class="breakdown-row">
+                <div class="breakdown-top">
+                  <div>
+                    <strong>Nicole Colocado</strong>
+                    <span>P-001</span>
+                  </div>
+                  <b>50%</b>
+                </div>
+                <div class="progress"><span style="width: 50%"></span></div>
+                <div class="breakdown-meta">
+                  <span>4 scheduled doses</span>
+                  <span>2 missed</span>
+                </div>
+              </article>
+
+              <article class="breakdown-row">
+                <div class="breakdown-top">
+                  <div>
+                    <strong>Arona Jane Agosila</strong>
+                    <span>P-002</span>
+                  </div>
+                  <b>33%</b>
+                </div>
+                <div class="progress"><span style="width: 33%"></span></div>
+                <div class="breakdown-meta">
+                  <span>6 scheduled doses</span>
+                  <span>4 missed</span>
+                </div>
+              </article>
+
+              <article class="breakdown-row">
+                <div class="breakdown-top">
+                  <div>
+                    <strong>Giezel Ibarra</strong>
+                    <span>P-003</span>
+                  </div>
+                  <b>100%</b>
+                </div>
+                <div class="progress"><span style="width: 100%"></span></div>
+                <div class="breakdown-meta">
+                  <span>8 scheduled doses</span>
+                  <span>0 missed</span>
+                </div>
+              </article>
+
+              <article class="breakdown-row">
+                <div class="breakdown-top">
+                  <div>
+                    <strong>Shem Bacus</strong>
+                    <span>P-004</span>
+                  </div>
+                  <b>100%</b>
+                </div>
+                <div class="progress"><span style="width: 100%"></span></div>
+                <div class="breakdown-meta">
+                  <span>5 scheduled doses</span>
+                  <span>0 missed</span>
+                </div>
+              </article>
+
+            </div>
+            <div id="breakdown-pagination"></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <div id="modal-root"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
